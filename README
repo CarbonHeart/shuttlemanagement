@@ -1,0 +1,47 @@
+
+
+**Smart Campus Mobility System** *Course:* BACSE105 Data Structures and Algorithms  
+*Institution:* Vellore Institute of Technology (VIT), Vellore  
+
+VIT ShuttlePass is a highly optimized, full-stack prototype designed to solve campus transit bottlenecks using core Data Structures and Algorithms. It replaces informal queues and manual driver payments with mathematically structured routing, O(1) authentication, and a post-paid digital ledger.
+
+
+* **Lightning-Fast Authentication:** Instant student verification using custom Hash Tables.
+* **O(1) Route ETAs:** Pre-computed prefix sum arrays for instant arrival estimations, eliminating the need for heavy graph traversals on fixed loops.
+* **Post-Paid Digital Ledger:** Students board instantly and pay later. Dues are tracked dynamically via linked lists without halting the boarding queue.
+* **Live Campus Tracking:** A custom SVG-based frontend simulating real-time GPS tracking around the VIT campus loop (Main Gate → SJT → TT Block → Hostels).
+
+
+
+1. **Hash Tables (with Linear Probing)**
+   * **Use Case:** Student Account Database.
+   * **Why:** Enables O(1) average time complexity for student login and balance lookups, bypassing the O(N) delays of searching through 30,000+ student arrays.
+2. **Prefix Sum Arrays**
+   * **Use Case:** Shuttle Route ETA Calculation.
+   * **Why:** Replaces Dijkstra's Algorithm (O(V²)). Since campus shuttles run on fixed loops, calculating cumulative segment times once allows O(1) ETA queries between any two stops via simple subtraction.
+3. **Array Counters**
+   * **Use Case:** Shuttle Capacity Management.
+   * **Why:** A bounded integer check ensures O(1) validation against physical shuttle seat limits (e.g., 20 seats).
+4. **Singly Linked Lists**
+   * **Use Case:** Pending Dues Ledger.
+   * **Why:** Provides dynamic memory allocation for post-paid rides. Nodes are appended in O(N) and deleted upon payment, ensuring no wasted memory blocks.
+5. **Stacks (LIFO)**
+   * **Use Case:** System Operation Audit Log.
+   * **Why:** Tracks historical actions (Logins, Bookings, Payments) efficiently with O(1) push and pop capabilities.
+
+---
+
+## 🛠️ Tech Stack
+* **Backend Engine:** C++ (Standard Template Library, OOP)
+* **Frontend Prototype:** HTML5, CSS3, Vanilla JavaScript (No external frameworks)
+* **Visualization:** Custom SVG Animation Paths
+
+---
+
+## 🚀 How to Run the Project
+
+### 1. Run the Backend Engine (C++)
+Open your terminal (or Ubuntu WSL) and navigate to the project folder. Compile and run the core engine:
+```bash
+g++ backend.cpp -o backend
+./backend
